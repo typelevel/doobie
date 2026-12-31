@@ -12,7 +12,7 @@ pull_request_rules:
   - or:
     - body~=labels:.*early-semver-patch
     - body~=labels:.*early-semver-minor
-  - status-success=Test (ubuntu-22.04, 2.13, temurin@11)
+  - check-success=Test (ubuntu-22.04, 2.13, temurin@11)
   actions:
     merge: {}
 - name: Label bench PRs
@@ -441,7 +441,7 @@ pull_request_rules:
       remove: []
 - name: merge-when-ci-pass
   conditions:
-  - status-success=Test (ubuntu-22.04, 2.13, temurin@11)
+  - check-success=Test (ubuntu-22.04, 2.13, temurin@11)
   - label=merge-on-build-success
   actions:
     merge: {}
