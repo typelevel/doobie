@@ -32,7 +32,7 @@
 <span class="home-icon">⌂</span>doobie
 </a>
 <div class="version-number">
-1.0.0-RC14
+1.0.0
 </div>
 </div>
 <div class="nav-toc">
@@ -93,7 +93,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <span class="home-icon">⌂</span>doobie
 </a>
 <div class="version-number">
-1.0.0-RC14
+1.0.0
 </div>
 </div>
 <div class="nav-toc">
@@ -143,7 +143,7 @@ C16.952,7,17,6.553,17,6c0-0.553-0.048-1-0.6-1H3.6C3.048,5,3,5.447,3,6C3,6.553,3.
 <div class="small-12 large-9 column" id="docs">
 <h1><a href="#doobie" name="doobie" class="anchor"><span class="anchor-link"></span></a>doobie</h1>
 <img align="right" src="https://cdn.rawgit.com/typelevel/doobie/series/0.13.x/doobie_logo.svg" height="150px" style="padding-left: 20px"/>
-<p><a href="https://discord.gg/7B4VfFTvsS"><img src="https://img.shields.io/discord/632277896739946517.svg?label=&logo=discord&logoColor=ffffff&color=404244&labelColor=6A7EC2" alt="Discord" /></a> <a href="https://maven-badges.herokuapp.com/maven-central/org.typelevel/doobie-core_2.12"><img src="https://img.shields.io/maven-central/v/org.typelevel/doobie-core_2.13.svg" alt="Maven Central" /></a> <a href="https://javadoc.io/doc/org.typelevel/doobie-core_2.12"><img src="https://javadoc.io/badge/org.typelevel/doobie-core_2.12.svg" alt="Javadocs" /></a></p>
+<p><a href="https://discord.gg/7B4VfFTvsS"><img src="https://img.shields.io/discord/632277896739946517.svg?label=&logo=discord&logoColor=ffffff&color=404244&labelColor=6A7EC2" alt="Discord" /></a> <a href="https://central.sonatype.com/artifact/org.typelevel/doobie-core_2.12"><img src="https://img.shields.io/maven-central/v/org.typelevel/doobie-core_2.13.svg" alt="Maven Central" /></a> <a href="https://javadoc.io/doc/org.typelevel/doobie-core_2.12"><img src="https://javadoc.io/badge/org.typelevel/doobie-core_2.12.svg" alt="Javadocs" /></a></p>
 <p><strong>doobie</strong> is a pure functional JDBC layer for Scala and <a href="http://typelevel.org/cats/"><strong>Cats</strong></a>. It is not an ORM, nor is it a relational algebra; it simply provides a functional way to construct programs (and higher-level libraries) that use JDBC. For common use cases <strong>doobie</strong> provides a minimal but expressive high-level API:</p>
 <pre class="prettyprint"><code class="language-scala">import org.typelevel.doobie._
 import org.typelevel.doobie.implicits._
@@ -169,24 +169,24 @@ def find(n: String): ConnectionIO[Option[Country]] =
 </code></pre>
 <p><strong>doobie</strong> is a <a href="http://typelevel.org/"><strong>Typelevel</strong></a> project. This means we embrace pure, typeful, functional programming, and provide a safe and friendly environment for teaching, learning, and contributing as described in the Scala <a href="http://scala-lang.org/conduct.html"><strong>Code of Conduct</strong></a>.</p>
 <h2><a href="#quick-start" name="quick-start" class="anchor"><span class="anchor-link"></span></a>Quick Start</h2>
-<p>The current version is <strong>1.0.0-RC14</strong> for <strong>Scala 2.12/13 and 3</strong> with</p>
+<p>The current version is <strong>1.0.0</strong> for <strong>Scala 2.12/13 and 3</strong> with</p>
 <ul>
   <li><a href="http://typelevel.org/cats/"><strong>cats</strong></a> 2.13.0</li>
-  <li><a href="https://github.com/functional-streams-for-scala/fs2"><strong>fs2</strong></a> 3.14.0</li>
+  <li><a href="https://github.com/functional-streams-for-scala/fs2"><strong>fs2</strong></a> 3.16.0</li>
   <li><a href="https://github.com/milessabin/shapeless"><strong>shapeless</strong></a> 2.3.13</li>
 </ul>
 <p>To use <strong>doobie</strong> you need to add the following to your <code>build.sbt</code>. If you&rsquo;re not using the Postgres or H2 add-ons you&rsquo;ll also need to provide a JDBC driver for the database you&rsquo;re using.</p>
 <pre class="prettyprint"><code class="language-scala">libraryDependencies ++= Seq(
 
   // Start with this one
-  &quot;org.typelevel&quot; %% &quot;doobie-core&quot;      % &quot;1.0.0-RC14&quot;,
+  &quot;org.typelevel&quot; %% &quot;doobie-core&quot;      % &quot;1.0.0&quot;,
 
   // And add any of these as needed
-  &quot;org.typelevel&quot; %% &quot;doobie-h2&quot;        % &quot;1.0.0-RC14&quot;,          // H2 driver 2.5.252 + type mappings.
-  &quot;org.typelevel&quot; %% &quot;doobie-hikari&quot;    % &quot;1.0.0-RC14&quot;,          // HikariCP transactor.
-  &quot;org.typelevel&quot; %% &quot;doobie-postgres&quot;  % &quot;1.0.0-RC14&quot;,          // Postgres driver 42.7.14 + type mappings.
-  &quot;org.typelevel&quot; %% &quot;doobie-specs2&quot;    % &quot;1.0.0-RC14&quot; % &quot;test&quot;, // Specs2 support for typechecking statements.
-  &quot;org.typelevel&quot; %% &quot;doobie-scalatest&quot; % &quot;1.0.0-RC14&quot; % &quot;test&quot;  // ScalaTest support for typechecking statements.
+  &quot;org.typelevel&quot; %% &quot;doobie-h2&quot;        % &quot;1.0.0&quot;,          // H2 driver 2.5.252 + type mappings.
+  &quot;org.typelevel&quot; %% &quot;doobie-hikari&quot;    % &quot;1.0.0&quot;,          // HikariCP transactor.
+  &quot;org.typelevel&quot; %% &quot;doobie-postgres&quot;  % &quot;1.0.0&quot;,          // Postgres driver 42.7.15 + type mappings.
+  &quot;org.typelevel&quot; %% &quot;doobie-specs2&quot;    % &quot;1.0.0&quot; % &quot;test&quot;, // Specs2 support for typechecking statements.
+  &quot;org.typelevel&quot; %% &quot;doobie-scalatest&quot; % &quot;1.0.0&quot; % &quot;test&quot;  // ScalaTest support for typechecking statements.
 
 )
 </code></pre>
@@ -261,7 +261,7 @@ sbt:doce&gt; ghpagesPushSite
   <li><a href="https://www.xing.com/">Xing</a></li>
 </ul>
 <div class="source-github">
-The source code for this page can be found <a href="https://github.com/typelevel/doobie/tree/master/modules/docs/target/jvm-2.13/mdoc/index.md">here</a>.
+The source code for this page can be found <a href="https://github.com/typelevel/doobie/tree/v1.0.0/modules/docs/target/jvm-2.13/mdoc/index.md">here</a>.
 </div>
 
 <div class="nav-next">
@@ -325,7 +325,7 @@ The source code for this page can be found <a href="https://github.com/typelevel
 
 <!--
 <div class="copyright">
-<span class="text">&copy; 2026</span>
+<span class="text">&copy; 2027</span>
 <a href="https://www.example.com" class="logo">logo</a>
 </div>
 -->
@@ -350,7 +350,7 @@ The source code for this page can be found <a href="https://github.com/typelevel
 <script type="text/javascript" src="lib/prettify/prettify.js"></script>
 <script type="text/javascript" src="lib/prettify/lang-scala.js"></script>
 <script type="text/javascript">jQuery(function(){window.prettyPrint && prettyPrint()});</script>
-<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '1.0.0-RC14', 'https://github.com/typelevel/doobie')});</script>
+<script type="text/javascript">jQuery(function(jq){initOldVersionWarnings(jq, '1.0.0', 'https://github.com/typelevel/doobie')});</script>
 
 
 </html>
